@@ -27,6 +27,7 @@ On peut effectuer une capture wireshark qui nous informe que la requête DNS pou
 
 ![image](https://github.com/user-attachments/assets/b5149ca6-b9e2-4bd8-8ddb-f0ef7eafc272)
 
+![image](https://github.com/user-attachments/assets/6792b2d7-ad6f-4533-b126-88ec26fca55b)
 
 J'effectue un named -g sur le résolveur suivi d'un ping sur le client.
 Les logs du Resolver m'indiquent que celui-ci refuse les requêtes, probablement à cause d'une mauvaise configuration du "allow-recursion".
