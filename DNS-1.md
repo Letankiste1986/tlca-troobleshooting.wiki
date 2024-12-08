@@ -8,7 +8,7 @@ L'erreur renvoyée nous indique un problème de résolution DNS, notre système 
 
 On peut cepandant voirr que la connectivité à internet fonctionne puisque ping 8.8.8.8 ne renvoie pas d'erreur.
 
-![image](https://github.com/user-attachments/assets/c54e15e2-5de0-4d4e-9544-5d953f132660)
+![image](https://github.com/user-attachments/assets/b5149ca6-b9e2-4bd8-8ddb-f0ef7eafc272)
 
 Le dig ne génère pas d'erreur, indiquant que l'erreur ne provient pas du SOA.
 
@@ -16,7 +16,8 @@ Le dig ne génère pas d'erreur, indiquant que l'erreur ne provient pas du SOA.
 
 Le dig en inverse ne génère pas d'erreur non plus, soutenant cette hypothèse.
 
-![image](https://github.com/user-attachments/assets/787e3d45-d594-4568-a0bb-cde296b1cb78)
+![image](https://github.com/user-attachments/assets/bb8a22b6-6a82-4a5e-9ad1-45e599b29e71)
+
 
 
 Le problème ne se situe donc pas dans le SOA.
@@ -25,7 +26,7 @@ Le problème ne se situe donc pas dans le SOA.
 
 On peut effectuer une capture wireshark qui nous informe que la requête DNS pour www.google.com a été refusée.
 
-![image](https://github.com/user-attachments/assets/b5149ca6-b9e2-4bd8-8ddb-f0ef7eafc272)
+![image](https://github.com/user-attachments/assets/52fb7edf-c498-488e-bc33-e82b534379ea)
 
 ![image](https://github.com/user-attachments/assets/6792b2d7-ad6f-4533-b126-88ec26fca55b)
 
