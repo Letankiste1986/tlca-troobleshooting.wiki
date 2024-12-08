@@ -10,7 +10,16 @@ On peut cepandant voirr que la connectivité à internet fonctionne puisque ping
 
 ![image](https://github.com/user-attachments/assets/c54e15e2-5de0-4d4e-9544-5d953f132660)
 
-Le problème se situe donc au niveau de la résolution DNS.
+Le dig ne génère pas d'erreur, indiquant que l'erreur ne provient pas du SOA.
+
+![image](https://github.com/user-attachments/assets/a5f8232c-bfd1-49fc-9a5b-67bad47fa799)
+
+Le dig en inverse ne génère pas d'erreur non plus, soutenant cette hypothèse.
+
+![image](https://github.com/user-attachments/assets/787e3d45-d594-4568-a0bb-cde296b1cb78)
+
+
+Le problème ne se situe donc pas dans le SOA.
 
 2) Collecte des symptômes:
 
@@ -18,9 +27,12 @@ On peut effectuer une capture wireshark qui nous informe que la requête DNS pou
 
 ![image](https://github.com/user-attachments/assets/b5149ca6-b9e2-4bd8-8ddb-f0ef7eafc272)
 
-De plus, on peut voir dans la configuration du fichier named.conf sur le resolveur que le client n'est pas autorisé à utiliser la récursion puisque son adresse ip n'est pas dans la plage 192.168.1.0, ce qui l'empèche de résoudre les noms de domaines.
 
-![image](https://github.com/user-attachments/assets/e9d882f5-4d26-4640-96aa-9a9af906c3aa)
+J'effectue un named -g sur le résolveur suivi d'un ping sur le client.
+Les logs du Resolver m'indiquent que celui-ci refuse les requêtes, probablement à cause d'une mauvaise configuration du "allow-recursion".
+
+![image](https://github.com/user-attachments/assets/e79986f7-9db0-46e9-9b5d-f9eba941d90b)
+
 
 3) Description du problème:
 
