@@ -23,17 +23,37 @@ On peut voir que le SOA fonctionne correctement mais que la zone woodytoys.lab n
 
 2) Collecte de symptômes : 
 
-J'effectue une capture wire shark sur le lien du résolveur tout en pingant vers www.woodytoys.lab depuis le client.
+J'effectue une capture wireShark sur le lien du résolveur tout en pingant vers www.woodytoys.lab depuis le client.
 
 
 ![image](https://github.com/user-attachments/assets/0518c44b-24e3-4ea2-aa54-cbacb07a4e27)
+
+Cela nous indique que le resolveur demande la résolution du nom de domaine au root serveur au lieu de demander au SOA, ce qui signifie que le resolveur ne forward pas les requêtes vers le SOA.
+Cela pourrait indiquer une absence des définitions des zones woodytoys vers le SOA.
 
 
 3) Description du problème : 
 
 Le problème se situe dans le fichier de configuration du résolveur(named.conf).Il manque les zones internes directe et inverse dans la configuration.
 
-![image](https://github.com/user-attachments/assets/6600410f-c1fb-432d-ae75-b6edd743e0e6)
+options {
+    directory "/var/cache/bind";
+    allow-recursion {
+            192.168.0.0/24;
+            127.0.0.1/32;
+    };
+    // Configure the IPs to listen on here.
+    listen-on { any; };
+    listen-on-v6 { none; };
+    pid-file "/var/run/named/named.pid";
+    allow-transfer { none; };
+    dnssec-validation no;
+};
+
+zone "." IN {
+    type hint;
+    file "/usr/share/dns/root.hints";
+};
 
 
 4) Proposition de solution : 
@@ -42,16 +62,12 @@ Le problème se situe dans le fichier de configuration du résolveur(named.conf)
 
 il faut ensuite redémarrer le processus.
 
-
-on peut ensuite essayer d'effectuer les dig en direct et en inverse.
-
-en direct : 
-
-![image](https://github.com/user-attachments/assets/1885748d-b6d6-4342-9995-c01b65be0ece)
-
-
-en inverse : 
-
-![image](https://github.com/user-attachments/assets/1da9d332-bcc6-4d67-9e6a-c28f700f2701)
-
 On peut voir que les différents ping fonctionnent.
+
+root@direction:/# ping mail.woodytoys.lab
+PING mail.woodytoys.lab (192.168.0.5) 56(84) bytes of data.
+64 bytes from mail.woodytoys.lab (192.168.0.5): icmp_seq=1 ttl=64 time=0.906 ms
+^C
+--- mail.woodytoys.lab ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.906/0.906/0.906/0.000 ms
