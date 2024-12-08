@@ -64,10 +64,5 @@ il faut ensuite redémarrer le processus.
 
 On peut voir que les différents ping fonctionnent.
 
-root@direction:/# ping mail.woodytoys.lab
-PING mail.woodytoys.lab (192.168.0.5) 56(84) bytes of data.
-64 bytes from mail.woodytoys.lab (192.168.0.5): icmp_seq=1 ttl=64 time=0.906 ms
-^C
---- mail.woodytoys.lab ping statistics ---
-1 packets transmitted, 1 received, 0% packet loss, time 0ms
-rtt min/avg/max/mdev = 0.906/0.906/0.906/0.000 ms
+
+![image](https://github.com/user-attachments/assets/139e5216-bd4c-4ab3-b7cc-48dc5a04552d)
