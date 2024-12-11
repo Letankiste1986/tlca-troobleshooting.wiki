@@ -1,6 +1,6 @@
-###**1)Identification du problème :**
+**1)Identification du problème :**
 
-Le premier problème survient lorsque je fais la commande links http://www.woodytoys.lab
+Le problème survient lorsque je fais la commande links http://www.woodytoys.lab
 
 ![image](https://github.com/user-attachments/assets/de5aaea9-5ef8-4fb6-b3f5-1cfff9da07c6)
 
@@ -12,7 +12,7 @@ Par contre tout fonctionne quand je fais un links vers http://blog.woodytoys.lab
 La page d'index de www.woodytoys.lab ne fonctionne pas. Est ce parce qu'elle n'existe pas ou bien parce qu'elle est mal configurée?
 
 
-###**2)Collecte de symptômes :**
+**2)Collecte de symptômes :**
 
 J'effectue cette commande qui va me permettre de vérifier si index.html existe pour www.woodytoys.lab.
 
@@ -22,7 +22,7 @@ La page existe, il s'agit donc surement d'une erreur dans la configuration du fi
 
 ![image](https://github.com/user-attachments/assets/fad025f1-d212-46da-8643-cc917daacae1)
 
-###**3)Description du problème :**
+**3)Description du problème :**
 
 Il nous faut donc aller vérifier dans la configuration du virtualHost blog.woodytoys.lab.
 
@@ -30,7 +30,7 @@ Il nous faut donc aller vérifier dans la configuration du virtualHost blog.wood
 
 on trouve facilement l'origine de l'erreur,DirectoryIndex pointe vers home.html au lieu de poiter vers index.html.
 
-###**4)Proposition de solution :**
+**4)Proposition de solution :**
 
 Il suffit simplement de modifier une ligne dans la configuration: il faut changer le DirectoryIndex home.html par DirectoryIndex index.html.
 
