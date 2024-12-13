@@ -41,7 +41,7 @@ Machines intervenant dans l'échange:
 
 Analyse de la trace à proprement parler:
 
-![image](https://github.com/user-attachments/assets/b54512b3-3acc-4c2d-9ce8-dc358eb4ad18)
+![image](https://github.com/user-attachments/assets/64b187fe-3d2b-4bec-a050-6a95edff1408)
 
 
 Structure d'un champ d'entête DNS:
