@@ -58,7 +58,8 @@ Il y a aussi 'Questions/Answers' qui contient les noms de domaines interrogés a
 
 Requête DNS : Ligne 1
 
-Source : 192.168.0.11(client) → Destination : 192.168.0.2(résolveur)
+Source : 192.168.0.11(client) 
+Destination : 192.168.0.2(résolveur)
 Type de requête : A www.google.com (explications plus loin sur les différents types de requêtes)
 Objectif : Obtenir l'adresse IPv4 associée à www.google.com. Pour cela, le client 192.168.0.11 initie une résolution de nom pour accéder au domaine.
 
@@ -95,5 +96,30 @@ Réponse DNS inversée : Ligne 6
 
 Source : 192.168.0.2 
 Destination : 192.168.0.11
-Réponse de type PTR : 68.179.250.142 résolu en par21s19-in-f4.1e100.net.
-Détail : Le domaine 1e100.net est utilisé par Google pour ses serveurs internes. Cela nous confirme que l'adresse IPv4 appartient à l'infrastructure de Google.
+Réponse de type PTR : 68.179.250.142 résolu en par21s19-in-f4.1e100.net. Le domaine 1e100.net est utilisé par Google pour ses serveurs internes. Cela nous confirme que l'adresse IPv4 appartient à l'infrastructure de Google.
+
+
+
+**Les différents types de Resource Records**
+
+source : https://learn.microsoft.com/fr-fr/windows-server/networking/dns/resource-record-types
+
+Nous avons pu le voir dans l'analyse ci-dessus que les réponses et types de requètes n'étaient pas toutes de memes type.
+
+Le premier enregistrement DNS est le type A (address record)
+
+![image](https://github.com/user-attachments/assets/e3e040ec-65e0-4366-a514-238da1d87f96)
+
+Il s'agit d'un enregistrement DNS qui associe un nom de domaine en adresse **IPv4**, permettant aux clients de résoudre un nom de domaine en adresse ip(au format IPv4).
+
+Ensuite, on peut observer un enregistrement DNS de type AAAA. 
+
+![image](https://github.com/user-attachments/assets/27bd91bc-490c-455d-bb00-5ebda182fed4)
+
+Il s'agit d'une enregistrement DNS qui associe un nom de domaine en adresse **IPv6**, permettant aux clients de résoudre un nom de domaine en adresse ip(au format IPv6).
+
+Enfin, on observe un enregistrement DNS de type PTR (Pointer Record).
+
+![image](https://github.com/user-attachments/assets/c5a5353d-2c55-4087-98ae-17a3032d6033)
+
+Il s'agit d'un type d'enregistrement DNS qui est utilisé pour la résolution inverse, permettant de convertir une adresse IP en nom de domaine.
