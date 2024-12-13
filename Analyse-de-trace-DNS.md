@@ -111,4 +111,4 @@ Ce type d'enregistrement DNS spécifie les serveurs de noms faisant autorité po
 
 **Protocoles de transport utilisés dans le cadre d'une requête DNS:**
 
-source: 
+![image](https://github.com/user-attachments/assets/f3371656-cb95-4a88-8bf5-37a04195a90f)
