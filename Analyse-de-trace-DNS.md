@@ -41,8 +41,6 @@ Machines intervenant dans l'échange:
 
 Analyse de la trace à proprement parler:
 
-![image](https://github.com/user-attachments/assets/64b187fe-3d2b-4bec-a050-6a95edff1408)
-
 
 Structure d'un champ d'entête DNS:
 
@@ -56,75 +54,54 @@ Il y a aussi 'Questions/Answers' qui contient les noms de domaines interrogés a
 
 ---
 
-Requête DNS : Ligne 1
-
-Source : 192.168.0.11(client) 
-Destination : 192.168.0.2(résolveur)
-Type de requête : A www.google.com (explications plus loin sur les différents types de requêtes)
-Objectif : Obtenir l'adresse IPv4 associée à www.google.com. Pour cela, le client 192.168.0.11 initie une résolution de nom pour accéder au domaine.
-
-Réponse DNS pour A : Ligne 3
-
-Source : 192.168.0.2 
-Destination : 192.168.0.11
-Réponse de type A : www.google.com résolu en 142.250.179.68. L'adresse IPv4 obtenue correspond à l'une des IP publiques utilisées par Google(service à grande échelle donc réparti sur plusieurs serveurs).
+![image](https://github.com/user-attachments/assets/64b187fe-3d2b-4bec-a050-6a95edff1408)
 
 
-Requête DNS : Ligne 2
-
-Source : 192.168.0.11 
-Destination : 192.168.0.2
-Type de requête : AAAA www.google.com
-Objectif : Obtenir l'adresse IPv6 associée à www.google.com.
+Exemple avec cette trace obtenue suite à un ping vers www.google.com .
 
 
-Réponse DNS pour AAAA : Ligne 4
+Trame 4:
 
-Source : 192.168.0.2 
-Destination : 192.168.0.11
-Réponse de type AAAA : www.google.com résolu en 2a00:1450:4007:813::2004. Cette adresse correspond également à un serveur google accessible via IPv6.
+![image](https://github.com/user-attachments/assets/a4337966-7751-4e0d-9f79-b7c68e3c7e20)
 
+1) le **transaction id** est 0x6582
 
-Requête DNS inversée (PTR) : Ligne 5
-
-Source : 192.168.0.11 
-Destination : 192.168.0.2
-Type de requête : PTR pour 68.179.250.142.in-addr.arpa
-Objectif : Trouver le nom de domaine associé à l'adresse IPv4 142.250.179.68. Cette résolution inversée utilisée pour obtenir des infos sur l'identité du serveur associé.
-
-Réponse DNS inversée : Ligne 6
-
-Source : 192.168.0.2 
-Destination : 192.168.0.11
-Réponse de type PTR : 68.179.250.142 résolu en par21s19-in-f4.1e100.net. Le domaine 1e100.net est utilisé par Google pour ses serveurs internes. Cela nous confirme que l'adresse IPv4 appartient à l'infrastructure de Google.
+2) **question :** www.google.com, de type A
 
 
+Trame 17:
+
+![image](https://github.com/user-attachments/assets/dd5891eb-bf84-4feb-9c3b-4b3140189e24)
+
+Réponse à la trame 4 contenant l'enregistrement de type A avec l'adresse IP 216.58.213.68.
 
 **Les différents types de Resource Records**
-
+---
 source : https://learn.microsoft.com/fr-fr/windows-server/networking/dns/resource-record-types
+J'ai utilisé ce site internet pour m'aider à mieux comprendre les différents types de resources record.
+---
 
 Nous avons pu le voir dans l'analyse ci-dessus que les réponses et types de requètes n'étaient pas toutes de memes type.
 
 Le premier enregistrement DNS est le type A (address record)
 
-![image](https://github.com/user-attachments/assets/e3e040ec-65e0-4366-a514-238da1d87f96)
+![image](https://github.com/user-attachments/assets/b6b16ab0-702f-452a-a175-ee83b978b919)
 
 Il s'agit d'un enregistrement DNS qui associe un nom de domaine en adresse **IPv4**, permettant aux clients de résoudre un nom de domaine en adresse ip(au format IPv4).
 
 Ensuite, on peut observer un enregistrement DNS de type AAAA. 
 
-![image](https://github.com/user-attachments/assets/27bd91bc-490c-455d-bb00-5ebda182fed4)
+![image](https://github.com/user-attachments/assets/a3bb0858-3071-486c-adc6-2113a543bbf1)
 
 Il s'agit d'une enregistrement DNS qui associe un nom de domaine en adresse **IPv6**, permettant aux clients de résoudre un nom de domaine en adresse ip(au format IPv6).
 
 Enfin, on observe un enregistrement DNS de type PTR (Pointer Record).
 
-![image](https://github.com/user-attachments/assets/c5a5353d-2c55-4087-98ae-17a3032d6033)
+![image](https://github.com/user-attachments/assets/11df856f-8f68-4d78-bd24-ad70561ad764)
 
 Il s'agit d'un type d'enregistrement DNS qui est utilisé pour la résolution inverse, permettant de convertir une adresse IP en nom de domaine.
 
-Pour finir, il apparait aussi le type d'enregistrement DNS NS(Name Server). J'ai du faire une autre requête pour avoir les 4 resources record nécessaires pour valider la compétence, étant donné que ma première trace wireshark ne m'en donnait que 3.
+Pour finir, il apparait aussi le type d'enregistrement DNS NS(Name Server). 
 
 ![image](https://github.com/user-attachments/assets/70c7f988-7f40-48b1-a976-83a94f851135)
 
