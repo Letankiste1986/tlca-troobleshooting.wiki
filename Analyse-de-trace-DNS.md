@@ -123,3 +123,8 @@ Enfin, on observe un enregistrement DNS de type PTR (Pointer Record).
 ![image](https://github.com/user-attachments/assets/c5a5353d-2c55-4087-98ae-17a3032d6033)
 
 Il s'agit d'un type d'enregistrement DNS qui est utilisé pour la résolution inverse, permettant de convertir une adresse IP en nom de domaine.
+
+Pour finir, il apparait aussi le type d'enregistrement DNS NS.
+
+![image](https://github.com/user-attachments/assets/70c7f988-7f40-48b1-a976-83a94f851135)
+
