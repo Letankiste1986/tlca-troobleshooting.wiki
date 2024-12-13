@@ -112,3 +112,5 @@ Ce type d'enregistrement DNS spécifie les serveurs de noms faisant autorité po
 **Protocoles de transport utilisés dans le cadre d'une requête DNS:**
 
 ![image](https://github.com/user-attachments/assets/f3371656-cb95-4a88-8bf5-37a04195a90f)
+
+Comme on peut le voir sur ce screenshot, le protocole utilisé est UDP sur le port 53. Lors de l'analyse de ma trace, j'ai remarqué que seul le protocole UDP avait été utilisé. Cela s'explique par le fait que le protocole TCP est utilisé pour les requêtes dont la taille dépasse 512 bits puisque dans le cadre du transport de messages légers(moins de 512 bits) UDP est plus rapide.
