@@ -19,10 +19,10 @@ Déroulement de l'échange :
 
 1) ping vers www.google.com depuis le client.
 
-2) le résolveur recoit la requête et commence ses recherches:
-              -elle est d'abord envoyée au serverRoot, qui renvoie vers les TLD .com
-              -les serveurs TLD renvoient vers les serveurs autoritaires de google
-              -ceux-ci connaissent l'ip de www.google.com et la renvoie au résolveur
+2) le résolveur recoit la requête et commence ses recherches:  
+              -elle est d'abord envoyée au serverRoot, qui renvoie vers les TLD .com  
+              -les serveurs TLD renvoient vers les serveurs autoritaires de google  
+              -ceux-ci connaissent l'ip de www.google.com et la renvoie au résolveur  
 
 
 
@@ -31,7 +31,7 @@ Déroulement de l'échange :
 
 Machines intervenant dans l'échange:
 
--Le client DNS (adresse ip: 192.168.0.11): il génère les requêtes pour traduire le nom de domaine en ip. Il ne communique qu'avec le résolveur.
+-Le client DNS (adresse ip: 192.168.0.10): il génère les requêtes pour traduire le nom de domaine en ip. Il ne communique qu'avec le résolveur.
 
 -Le résolveur (adresse ip: 192.168.0.2): il effectue les requêtes pour traduire le nom de domaine en ip et renvoie les réponses au client. Il communique avec divers intervenants:
   * le serverRoot
@@ -107,3 +107,8 @@ Pour finir, il apparait aussi le type d'enregistrement DNS NS(Name Server).
 
 Ce type d'enregistrement DNS spécifie les serveurs de noms faisant autorité pour un domaine.
 
+---
+
+**Protocoles de transport utilisés dans le cadre d'une requête DNS:**
+
+source: 
