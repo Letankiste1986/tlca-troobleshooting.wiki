@@ -124,7 +124,9 @@ Enfin, on observe un enregistrement DNS de type PTR (Pointer Record).
 
 Il s'agit d'un type d'enregistrement DNS qui est utilisé pour la résolution inverse, permettant de convertir une adresse IP en nom de domaine.
 
-Pour finir, il apparait aussi le type d'enregistrement DNS NS.
+Pour finir, il apparait aussi le type d'enregistrement DNS NS(Name Server). J'ai du faire une autre requête pour avoir les 4 resources record nécessaires pour valider la compétence, étant donné que ma première trace wireshark ne m'en donnait que 3.
 
 ![image](https://github.com/user-attachments/assets/70c7f988-7f40-48b1-a976-83a94f851135)
+
+Ce type d'enregistrement DNS spécifie les serveurs de noms faisant autorité pour un domaine.
 
