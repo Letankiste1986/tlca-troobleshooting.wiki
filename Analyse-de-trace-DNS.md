@@ -23,3 +23,77 @@ Déroulement de l'échange :
               -elle est d'abord envoyée au serverRoot, qui renvoie vers les TLD .com
               -les serveurs TLD renvoient vers les serveurs autoritaires de google
               -ceux-ci connaissent l'ip de www.google.com et la renvoie au résolveur
+
+
+
+
+
+
+Machines intervenant dans l'échange:
+
+-Le client DNS (adresse ip: 192.168.0.11): il génère les requêtes pour traduire le nom de domaine en ip. Il ne communique qu'avec le résolveur.
+
+-Le résolveur (adresse ip: 192.168.0.2): il effectue les requêtes pour traduire le nom de domaine en ip et renvoie les réponses au client. Il communique avec divers intervenants:
+  * le serverRoot
+  * le TLD
+  * les serveurs autoritaires
+
+
+Analyse de la trace à proprement parler:
+
+![image](https://github.com/user-attachments/assets/b54512b3-3acc-4c2d-9ce8-dc358eb4ad18)
+
+
+Structure d'un champ d'entête DNS:
+
+Il est composé de plusieurs éléments. 
+Tout d'abord de la **transaction id**, qui a pour but d'identifier de manière unique une requête DNS. Le client génère un identifiant, qui est utilisé dans la réponse par le serveur pour correspondre à la requête initiale.   
+
+Il y a ensuite les **flags** qui nous indiquent via 'Query/Reponse' si il s'agit d'une requête (client -> resolveur) ou d'une réponse (résolveur -> client).
+Ils indiquent aussi si la récursion est demandée ou disponible (recursion desired/available). 
+ 
+Il y a aussi 'Questions/Answers' qui contient les noms de domaines interrogés ainsi que leur réponse
+
+---
+
+Requête DNS : Ligne 1
+
+Source : 192.168.0.11(client) → Destination : 192.168.0.2(résolveur)
+Type de requête : A www.google.com (explications plus loin sur les différents types de requêtes)
+Objectif : Obtenir l'adresse IPv4 associée à www.google.com. Pour cela, le client 192.168.0.11 initie une résolution de nom pour accéder au domaine.
+
+Réponse DNS pour A : Ligne 3
+
+Source : 192.168.0.2 
+Destination : 192.168.0.11
+Réponse de type A : www.google.com résolu en 142.250.179.68. L'adresse IPv4 obtenue correspond à l'une des IP publiques utilisées par Google(service à grande échelle donc réparti sur plusieurs serveurs).
+
+
+Requête DNS : Ligne 2
+
+Source : 192.168.0.11 
+Destination : 192.168.0.2
+Type de requête : AAAA www.google.com
+Objectif : Obtenir l'adresse IPv6 associée à www.google.com.
+
+
+Réponse DNS pour AAAA : Ligne 4
+
+Source : 192.168.0.2 
+Destination : 192.168.0.11
+Réponse de type AAAA : www.google.com résolu en 2a00:1450:4007:813::2004. Cette adresse correspond également à un serveur google accessible via IPv6.
+
+
+Requête DNS inversée (PTR) : Ligne 5
+
+Source : 192.168.0.11 
+Destination : 192.168.0.2
+Type de requête : PTR pour 68.179.250.142.in-addr.arpa
+Objectif : Trouver le nom de domaine associé à l'adresse IPv4 142.250.179.68. Cette résolution inversée utilisée pour obtenir des infos sur l'identité du serveur associé.
+
+Réponse DNS inversée : Ligne 6
+
+Source : 192.168.0.2 
+Destination : 192.168.0.11
+Réponse de type PTR : 68.179.250.142 résolu en par21s19-in-f4.1e100.net.
+Détail : Le domaine 1e100.net est utilisé par Google pour ses serveurs internes. Cela nous confirme que l'adresse IPv4 appartient à l'infrastructure de Google.
