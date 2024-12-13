@@ -114,3 +114,20 @@ Ce type d'enregistrement DNS spécifie les serveurs de noms faisant autorité po
 ![image](https://github.com/user-attachments/assets/f3371656-cb95-4a88-8bf5-37a04195a90f)
 
 Comme on peut le voir sur ce screenshot, le protocole utilisé est UDP sur le port 53. Lors de l'analyse de ma trace, j'ai remarqué que seul le protocole UDP avait été utilisé. Cela s'explique par le fait que le protocole TCP est utilisé pour les requêtes dont la taille dépasse 512 bits puisque dans le cadre du transport de messages légers(moins de 512 bits) UDP est plus rapide.
+
+
+---
+
+**Hiérarchie et rôles DNS:**
+
+1)Root Server: serveurs de premier niveau, ils vont rediriger les requêtes vers les serveurs TLD. Il s'agit donc du point inital pour une requête.
+
+2)Serveurs TLD (domaines de premier niveau ou Top-Level domain): ils sont composés de suffixes tels que .com, .be,... et ils connaissent l'adresse des serveurs autoritaires.
+
+3)Serveurs autoritaire: ces serveurs détiennent les enregistrements finaux pour un domaine spécifique(AAAA, PTR, ...). Ils renvoient les réponses aux requêtes DNS.
+
+
+---
+
+
+****
