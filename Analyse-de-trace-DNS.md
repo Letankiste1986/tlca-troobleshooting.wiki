@@ -130,4 +130,8 @@ Comme on peut le voir sur ce screenshot, le protocole utilisé est UDP sur le po
 ---
 
 
-****
+**Différence entre zone et domaine:**
+
+![image](https://github.com/user-attachments/assets/b6414a31-aecc-4fa7-bc9f-fb6b02cc4663)
+
+
