@@ -135,3 +135,18 @@ Comme on peut le voir sur ce screenshot, le protocole utilisé est UDP sur le po
 ![image](https://github.com/user-attachments/assets/b6414a31-aecc-4fa7-bc9f-fb6b02cc4663)
 
 
+-Domaine: espace hiérarchique dans un système DNS, contenant tous les sous-domaines (ici, www.ephec.be, lln.ephec.be, wlw.ephec.be)
+
+-Zone: partie du domaine qui est gérée par un ou plusieurs serveur DNS.(ici, www.ephec.be, mail.ephec.be)
+
+www.lln.ephec.be et www.wlw.ephec.be ne sont pas des zones puisqu'elles font parties de différents sous-domaines d'ephec.be.
+
+
+**Pourquoi cette distinction?**
+
+Cette distinction entre zone et domaine est importante car elle permet de répartir la gestion DNS entre différentes zones pour une meilleure organisation, tout en déléguant la responsabilité de certaines parties du domaine à des serveurs DNS spécifiques. Le name server joue un rôle clé en gérant les enregistrements DNS de sa zone et, en cas de délégation, en utilisant des enregistrements NS pour rediriger les requêtes vers les serveurs responsables des zones déléguées.
+
+Dans le cas de mon schéma, on peut l'expliquer comme ceci:
+
+
+
