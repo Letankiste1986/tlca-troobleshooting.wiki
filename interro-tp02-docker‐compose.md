@@ -3,3 +3,21 @@
 3) dans ce Dockerfile ajouter ces lignes: 
 `from nginx 
 add index.html /user/share/nginx/html`
+4)nano docker-compose.yml avec dedans:
+
+```
+services:
+  <name>:
+    image: <image-name>
+    ports:
+      - "<externe>:<interne>"
+```
+
+exemple:
+```
+services:
+  web:
+    image: eval
+    ports:
+      - "8080:80"
+```
