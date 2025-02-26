@@ -2,7 +2,7 @@
 2) créer le Dockerfile (Dockerfile avec une majuscule attention) `nano Dockerfile`  
 3) dans ce Dockerfile ajouter ces lignes: 
 `from nginx 
-copy index.html /user/share/nginx/html`
+copy index.html /usr/share/nginx/html`
 4)Il faut ensuite construire le docker :   
 `docker build -t <nom de l'image> <endroit ou on se trouve>`  
 `docker build -t eval .`
